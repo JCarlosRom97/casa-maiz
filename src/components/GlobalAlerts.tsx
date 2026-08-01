@@ -41,7 +41,8 @@ const AlertBanner = ({ alert }: { alert: any }) => {
           {alert.actions?.map((action: AlertAction, index: number) => (
             <TouchableOpacity 
               key={index} 
-              onPress={() => {        
+              onPress={() => {
+        
                 navigation.navigate(AlertNavigationPaths[action.href]);
                 setVisible(false); // Dismiss the alert after clicking an action
               }}
