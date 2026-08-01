@@ -30,9 +30,7 @@ export const RestaurantCTABlock: React.FC<RestaurantCTABlockProps> = ({
     const targetPath = destination?.path || href;
     const resolved = resolveDestination(targetPath);
 
-    if (resolved.type === 'internal' && resolved.routeName) {
-      console.log(resolved.routeName);
-      
+    if (resolved.type === 'internal' && resolved.routeName) {      
       navigation.navigate(resolved.routeName, resolved.params);
     } else if (resolved.type === 'external' && resolved.url) {
       Linking.openURL(resolved.url).catch((err) =>

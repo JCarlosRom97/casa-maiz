@@ -17,8 +17,6 @@ interface DynamicBlockRendererProps {
  */
 export const DynamicBlockRenderer: React.FC<DynamicBlockRendererProps> = React.memo(({ block }) => {
   const renderContent = () => {
-    console.log(block);
-    
     switch (block.blockType) {
       case 'restaurantHero':
         return <RestaurantHeroBlock blockData={block} />
