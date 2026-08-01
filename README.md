@@ -71,47 +71,49 @@ The architecture emphasizes:
 
 ## High-Level Architecture
 
-```text
-                    Payload CMS
-                         │
-                    Axios Client
-                         │
-                Runtime Validation
-                         │
-                 React Query Cache
-                         │
-               Bootstrap Provider
-                         │
-                  useCMSLayout
-                         │
-             DynamicBlockRenderer
-                         │
-                  Block Registry
-                         │
-     ┌──────────────┬───────────────┬──────────────┐
-     │              │               │              │
- CardGrid      Carousel      PromoRail      ImageBlock
+```mermaid
+flowchart TD
+
+    A["Payload CMS"]
+    B["REST API (Axios)"]
+    C["Content Validation"]
+    D["TanStack React Query Cache"]
+    E["Bootstrap Provider"]
+    F["Business Hooks"]
+    G["Dynamic Block Renderer"]
+    H["Block Registry"]
+
+    A --> B
+    B --> C
+    C --> D
+    D --> E
+    E --> F
+    F --> G
+    G --> H
+
+    H --> I["CardGrid"]
+    H --> J["Carousel"]
+    H --> K["PromoRail"]
+    H --> L["ImageBlock"]
 ```
 
 ### Request Flow
 
-```text
-HomeScreen
-     │
-     ▼
-useCMSLayout()
-     │
-     ▼
-CMS Client
-     │
-     ▼
-Payload API
-     │
-     ▼
-DynamicBlockRenderer
-     │
-     ▼
-Native Components
+```mermaid
+flowchart TD
+
+    A["HomeScreen"]
+    B["useCMSLayout()"]
+    C["CMS Client"]
+    D["Payload API"]
+    E["DynamicBlockRenderer"]
+    F["Native Components"]
+
+    A --> B
+    B --> C
+    C --> D
+    D --> E
+    E --> F
 ```
 
 This architecture allows new CMS blocks to be introduced with minimal changes by simply registering a new component inside the Block Registry.
