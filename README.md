@@ -256,13 +256,7 @@ npm run android
 
 Create a `.env` file.
 
-```env
-BASE_URL=https://payload-cms-poc-seven.vercel.app
-CONTRACT_VERSION=1.1
-MARKET=MX
-AUDIENCE=guest
-APP_VERSION=1.0.0
-```
+.env variables included in the architecture document. 
 
 ---
 
