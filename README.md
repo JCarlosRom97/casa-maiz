@@ -1,97 +1,384 @@
-This is a new [**React Native**](https://reactnative.dev) project, bootstrapped using [`@react-native-community/cli`](https://github.com/react-native-community/cli).
+# 🌽 Casa Maiz
 
-# Getting Started
+> A production-oriented React Native application that renders a restaurant experience entirely from a Payload CMS backend.
 
-> **Note**: Make sure you have completed the [Set Up Your Environment](https://reactnative.dev/docs/set-up-your-environment) guide before proceeding.
+![React Native](https://img.shields.io/badge/React%20Native-0.86-blue)
+![TypeScript](https://img.shields.io/badge/TypeScript-5.x-blue)
+![React Query](https://img.shields.io/badge/TanStack-React%20Query-red)
+![License](https://img.shields.io/badge/license-MIT-green)
 
-## Step 1: Start Metro
+---
 
-First, you will need to run **Metro**, the JavaScript build tool for React Native.
+# Overview
 
-To start the Metro dev server, run the following command from the root of your React Native project:
+Casa Maiz is a **CMS-driven mobile application** built with **React Native CLI** and **TypeScript**.
 
-```sh
-# Using npm
-npm start
+Instead of hardcoding screens, navigation, or promotional content, the application dynamically renders the user interface based on the Payload CMS responses.
 
-# OR using Yarn
-yarn start
+The goal of this project is to demonstrate production-ready architecture, maintainability, scalability, resilience, and strong separation of concerns.
+
+---
+
+# Features
+
+- Dynamic Home and Menu rendering
+- CMS-driven UI
+- Dynamic Block Registry
+- Bootstrap-driven Navigation
+- Dynamic Promotions
+- Global Alerts
+- Feature Flags
+- Privacy Screen
+- Offline Persistence
+- React Query Cache
+- Runtime Contract Validation
+- Dynamic Destination Resolver
+- Error Boundary
+- Pull to Refresh
+- Retry Support
+
+---
+
+# Technology Stack
+
+| Technology | Purpose |
+|------------|----------|
+| React Native CLI | Native mobile application |
+| React 19 | UI Framework |
+| TypeScript | Static typing |
+| React Navigation | Navigation |
+| TanStack React Query | Server State Management |
+| Axios | HTTP Client |
+| MMKV | Local Persistence |
+| Jest | Unit Testing |
+| React Native Testing Library | Component Testing |
+
+---
+
+# Architecture
+
+The project follows a layered architecture to keep responsibilities isolated.
+
 ```
 
-## Step 2: Build and run your app
+```
+                Payload CMS
+                      │
+                 Axios Client
+                      │
+              React Query Cache
+                      │
+             Bootstrap Provider
+                      │
+               Business Hooks
+                      │
+         Dynamic Block Renderer
+                      │
+              Block Registry
+                      │
+        ┌─────────────┼─────────────┐
+        │             │             │
+    CardGrid      Carousel      PromoRail
 
-With Metro running, open a new terminal window/pane from the root of your React Native project, and use one of the following commands to build and run your Android or iOS app:
 
-### Android
+---
 
-```sh
-# Using npm
-npm run android
+# Folder Responsibilities
 
-# OR using Yarn
-yarn android
+## api
+
+Contains the HTTP client responsible for communicating with the CMS.
+
+No presentation logic exists in this layer.
+
+---
+
+## renderer
+
+Responsible for transforming CMS blocks into React Native components.
+
+The renderer is completely driven by the `blockType` returned by the API.
+
+This allows adding new CMS blocks without modifying existing screens.
+
+---
+
+## navigation
+
+Contains the application's navigation logic.
+
+Every CMS destination is first resolved by the `DestinationResolver`, avoiding direct dependencies between CMS paths and React Navigation.
+
+---
+
+## hooks
+
+Contains reusable business logic extracted from screens.
+
+Screens remain lightweight and focused on composition.
+
+---
+
+## providers
+
+Contains application-wide providers including:
+
+- Bootstrap configuration
+- React Query
+- MMKV persistence
+
+---
+
+## errors
+
+Defines custom domain errors that allow differentiating between:
+
+- Network errors
+- Unsupported contract versions
+- Runtime rendering failures
+
+---
+
+# Dynamic Rendering
+
+The application never hardcodes page layouts.
+
+Instead, every page returned by the CMS contains a layout array.
+
+
+
+Benefits:
+
+- Request deduplication
+- Automatic cache invalidation
+- Background refetch
+- Offline persistence
+- Better perceived performance
+
+---
+
+# Error Handling
+
+The application safely handles:
+
+- Network failures
+- Unknown CMS blocks
+- Invalid destinations
+- Unsupported contract versions
+- Empty responses
+- Missing optional content
+
+An Error Boundary prevents rendering failures from crashing the application.
+
+---
+
+# Installation
+
+Clone the repository
+
+```bash
+git clone https://github.com/JCarlosRom97/casa-maiz.git
 ```
 
-### iOS
+Install dependencies
 
-For iOS, remember to install CocoaPods dependencies (this only needs to be run on first clone or after updating native deps).
-
-The first time you create a new project, run the Ruby bundler to install CocoaPods itself:
-
-```sh
-bundle install
+```bash
+npm install
 ```
 
-Then, and every time you update your native dependencies, run:
+Install iOS pods
 
-```sh
-bundle exec pod install
+```bash
+cd ios
+pod install
 ```
 
-For more information, please visit [CocoaPods Getting Started guide](https://guides.cocoapods.org/using/getting-started.html).
+Return to root
 
-```sh
-# Using npm
+```bash
+cd ..
+```
+
+---
+
+# Running
+
+iOS
+
+```bash
 npm run ios
-
-# OR using Yarn
-yarn ios
 ```
 
-If everything is set up correctly, you should see your new app running in the Android Emulator, iOS Simulator, or your connected device.
+Android
 
-This is one way to run your app — you can also build it directly from Android Studio or Xcode.
+```bash
+npm run android
+```
 
-## Step 3: Modify your app
+---
 
-Now that you have successfully run the app, let's make changes!
+# Environment Variables
 
-Open `App.tsx` in your text editor of choice and make some changes. When you save, your app will automatically update and reflect these changes — this is powered by [Fast Refresh](https://reactnative.dev/docs/fast-refresh).
+Create a `.env` file.
 
-When you want to forcefully reload, for example to reset the state of your app, you can perform a full reload:
+```env
+BASE_URL=https://payload-cms-poc-seven.vercel.app
+CONTRACT_VERSION=1.1
+MARKET=MX
+AUDIENCE=guest
+APP_VERSION=1.0.0
+```
 
-- **Android**: Press the <kbd>R</kbd> key twice or select **"Reload"** from the **Dev Menu**, accessed via <kbd>Ctrl</kbd> + <kbd>M</kbd> (Windows/Linux) or <kbd>Cmd ⌘</kbd> + <kbd>M</kbd> (macOS).
-- **iOS**: Press <kbd>R</kbd> in iOS Simulator.
+---
 
-## Congratulations! :tada:
+# Available Scripts
 
-You've successfully run and modified your React Native App. :partying_face:
+```bash
+npm run start
+```
 
-### Now what?
+Starts Metro.
 
-- If you want to add this new React Native code to an existing application, check out the [Integration guide](https://reactnative.dev/docs/integration-with-existing-apps).
-- If you're curious to learn more about React Native, check out the [docs](https://reactnative.dev/docs/getting-started).
+```bash
+npm run android
+```
 
-# Troubleshooting
+Runs Android.
 
-If you're having issues getting the above steps to work, see the [Troubleshooting](https://reactnative.dev/docs/troubleshooting) page.
+```bash
+npm run ios
+```
 
-# Learn More
+Runs iOS.
 
-To learn more about React Native, take a look at the following resources:
+```bash
+npm run lint
+```
 
-- [React Native Website](https://reactnative.dev) - learn more about React Native.
-- [Getting Started](https://reactnative.dev/docs/environment-setup) - an **overview** of React Native and how setup your environment.
-- [Learn the Basics](https://reactnative.dev/docs/getting-started) - a **guided tour** of the React Native **basics**.
-- [Blog](https://reactnative.dev/blog) - read the latest official React Native **Blog** posts.
-- [`@facebook/react-native`](https://github.com/facebook/react-native) - the Open Source; GitHub **repository** for React Native.
+Runs ESLint.
+
+```bash
+npm run type-check
+```
+
+Runs TypeScript.
+
+```bash
+npm run test
+```
+
+Runs Jest.
+
+```bash
+npm run test:coverage
+```
+
+Runs coverage report.
+
+---
+
+# Testing
+
+The project includes automated tests covering:
+
+- Destination Resolver
+- Dynamic Block Rendering
+- Unknown Block handling
+- Navigation
+- Component rendering
+
+Additional tests can be added for:
+
+- Bootstrap Provider
+- CMS Client
+- Cache persistence
+- Offline mode
+
+---
+
+# Design Decisions
+
+## Dynamic Block Registry
+
+Instead of rendering blocks directly inside screens, a registry pattern was implemented.
+
+Benefits:
+
+- Open/Closed Principle
+- Easy extensibility
+- Better maintainability
+
+---
+
+## React Query
+
+React Query was chosen because the application is primarily server-state driven.
+
+Benefits:
+
+- Request deduplication
+- Automatic retries
+- Cache invalidation
+- Background synchronization
+
+---
+
+## MMKV
+
+MMKV provides significantly better performance than AsyncStorage while keeping the implementation simple.
+
+---
+
+## Destination Resolver
+
+The CMS never interacts directly with React Navigation.
+
+This decouples backend paths from application routes.
+
+---
+
+# Trade-offs
+
+Due to the assessment timebox, priority was given to:
+
+- Clean architecture
+- Separation of concerns
+- Runtime resilience
+- Scalability
+
+instead of implementing every possible CMS feature.
+
+Runtime validation focuses on the fields currently consumed by the application while remaining tolerant of future API additions.
+
+---
+
+# Future Improvements
+
+Given additional time, the following improvements would be implemented:
+
+- Zod runtime validation
+- OpenAPI generated types
+- Detox end-to-end testing
+- Storybook
+- Sentry crash reporting
+- Firebase Analytics
+- Image prefetching
+- Performance profiling
+- Deep Linking
+- Visual regression testing
+
+---
+
+# Screenshots
+
+| iOS | Android |
+|------|----------|
+| Add Screenshot | Add Screenshot |
+
+---
+
+# Author
+
+**José Carlos Romero**
+
+Senior React Native Engineer
