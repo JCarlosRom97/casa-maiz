@@ -55,33 +55,66 @@ The goal of this project is to demonstrate production-ready architecture, mainta
 
 ---
 
-# Architecture
+# Architecture Overview
 
-The project follows a layered architecture to keep responsibilities isolated.
+The application follows a layered architecture that separates networking, business logic, navigation, state management, and presentation into independent modules.
 
+Rather than building static screens, Casa Maiz is completely **CMS-driven**. Every page is dynamically composed using the content returned by the Payload CMS API, allowing editorial teams to modify layouts and content without requiring a new mobile release.
+
+The architecture emphasizes:
+
+- Separation of concerns
+- Scalability
+- Runtime resilience
+- Testability
+- Extensibility
+
+## High-Level Architecture
+
+```text
+                    Payload CMS
+                         │
+                    Axios Client
+                         │
+                Runtime Validation
+                         │
+                 React Query Cache
+                         │
+               Bootstrap Provider
+                         │
+                  useCMSLayout
+                         │
+             DynamicBlockRenderer
+                         │
+                  Block Registry
+                         │
+     ┌──────────────┬───────────────┬──────────────┐
+     │              │               │              │
+ CardGrid      Carousel      PromoRail      ImageBlock
 ```
 
+### Request Flow
+
+```text
+HomeScreen
+     │
+     ▼
+useCMSLayout()
+     │
+     ▼
+CMS Client
+     │
+     ▼
+Payload API
+     │
+     ▼
+DynamicBlockRenderer
+     │
+     ▼
+Native Components
 ```
-                Payload CMS
-                      │
-                 Axios Client
-                      │
-              React Query Cache
-                      │
-             Bootstrap Provider
-                      │
-               Business Hooks
-                      │
-         Dynamic Block Renderer
-                      │
-              Block Registry
-                      │
-        ┌─────────────┼─────────────┐
-        │             │             │
-    CardGrid      Carousel      PromoRail
 
-
----
+This architecture allows new CMS blocks to be introduced with minimal changes by simply registering a new component inside the Block Registry.
 
 # Folder Responsibilities
 
