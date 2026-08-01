@@ -1,5 +1,5 @@
 import React from 'react';
-import { styles } from '../../theme/CardGridBlock.styles';
+import { styles } from '../../theme/Blocks/CardGridBlock.styles';
 import {
   View,
   Text,

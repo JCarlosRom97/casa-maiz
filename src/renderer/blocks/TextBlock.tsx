@@ -1,5 +1,5 @@
 import React from 'react';
-import { styles } from '../../theme/TextBlock.styles';
+import { styles } from '../../theme/Blocks/TextBlock.styles';
 import { View, Text } from 'react-native';
 import { TextBlockProps } from '../../types/Text';
 

@@ -1,11 +1,14 @@
 import axios from 'axios';
 import { Platform } from 'react-native';
-import { BASE_URL, CONTRACT_VERSION } from '@env';
-import { CMSResponseEnvelope, UnsupportedContractError } from '../types/cms';
+import { BASE_URL, CONTRACT_VERSION, MARKET, AUDIENCE, APP_VERSION } from '@env';
+import { CMSResponseEnvelope } from '../types/cms';
+import { UnsupportedContractError } from '../errors/UnsopportedContractError';
+
+const TIMEOUT = 10000; 
 
 export const apiClient = axios.create({
   baseURL: BASE_URL,
-  timeout: 10000,
+  timeout: TIMEOUT,
 });
 
 /**
@@ -18,9 +21,6 @@ export const validateContractEnvelope = <T>(
   if (!envelope || typeof envelope !== 'object') {
     throw new Error('Malformed API response: Expected a valid response envelope.');
   }
-
-  console.log(envelope.contractVersion,  CONTRACT_VERSION);
-  
 
   if (envelope.contractVersion !== CONTRACT_VERSION) {
     throw new UnsupportedContractError(envelope.contractVersion ?? 'unknown');
@@ -35,9 +35,9 @@ apiClient.interceptors.request.use((config) => {
     config.params = {
       ...config.params,
       platform: Platform.OS === 'ios' ? 'ios' : 'android',
-      market: 'MX',
-      audience: 'guest',
-      appVersion: '1.0.0',
+      market: MARKET,
+      audience: AUDIENCE,
+      appVersion: APP_VERSION,
     };
   }
   

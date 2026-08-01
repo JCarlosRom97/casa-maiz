@@ -1,5 +1,5 @@
 import React from 'react';
-import { styles } from '../../theme/ImageBlock.styles';
+import { styles } from '../../theme/Blocks/ImageBlock.styles';
 import {
   View,
   Text,

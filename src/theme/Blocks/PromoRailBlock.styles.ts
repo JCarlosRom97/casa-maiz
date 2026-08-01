@@ -1,6 +1,6 @@
 import { StyleSheet } from 'react-native';
-import { tokens } from '../theme/tokens';
-import { sharedStyles } from '../theme/sharedStyles';
+import { tokens } from '../tokens';
+import { sharedStyles } from '../sharedStyles';
 
 const SIDE_PADDING = tokens.layout.horizontalPadding;
 const CARD_GAP = 16;

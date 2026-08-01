@@ -1,5 +1,5 @@
 import React from 'react';
-import { styles } from '../../theme/RestaurantCTABlock.styles';
+import { styles } from '../../theme/Blocks/RestaurantCTABlock.styles';
 import {
   View,
   Text,
@@ -31,6 +31,8 @@ export const RestaurantCTABlock: React.FC<RestaurantCTABlockProps> = ({
     const resolved = resolveDestination(targetPath);
 
     if (resolved.type === 'internal' && resolved.routeName) {
+      console.log(resolved.routeName);
+      
       navigation.navigate(resolved.routeName, resolved.params);
     } else if (resolved.type === 'external' && resolved.url) {
       Linking.openURL(resolved.url).catch((err) =>

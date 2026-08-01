@@ -1,5 +1,5 @@
 import React from 'react';
-import { styles } from '../../theme/PromoRailBlock.styles';
+import { styles } from '../../theme/Blocks/PromoRailBlock.styles';
 import {
   View,
   Text,

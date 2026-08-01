@@ -3,6 +3,7 @@ import { sharedStyles } from '../theme/sharedStyles';
 import { View, FlatList, RefreshControl, ActivityIndicator } from 'react-native';
 import { useCMSLayout } from '../hooks/useCMSLayout';
 import { DynamicBlockRenderer } from '../components/DynamicBlockRenderer';
+import { PromotionsCarousel } from '../components/PromotionsCarousel';
 
 /**
  * Main application Home Screen.
@@ -40,6 +41,7 @@ export const HomeScreen: React.FC = () => {
           colors={['#C8102E']}
         />
       }
+      ListFooterComponent={<PromotionsCarousel />}
     />
   );
 };

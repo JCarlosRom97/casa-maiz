@@ -1,5 +1,5 @@
 import React from 'react';
-import { styles } from '../../theme/RestaurantHeroBlock.styles';
+import { styles } from '../../theme/Blocks/RestaurantHeroBlock.styles';
 import {
   View,
   Text,

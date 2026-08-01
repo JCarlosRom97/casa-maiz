@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { styles } from '../../theme/CarouselBlock.styles';
+import { styles } from '../../theme/Blocks/CarouselBlock.styles';
 import {
   View,
   Text,

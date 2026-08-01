@@ -6,7 +6,7 @@ import {
   Linking,
 } from 'react-native';
 import type { LexicalNode, PrivacyPolicyData } from '../types/cms';
-import { styles } from '../theme/PrivacyPolicyBlock.styles';
+import { styles } from '../theme/Blocks/PrivacyPolicyBlock.styles';
 
 interface PrivacyPolicyBlockProps {
   data: PrivacyPolicyData;
