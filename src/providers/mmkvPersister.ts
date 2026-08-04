@@ -1,17 +1,39 @@
 import { createMMKV } from 'react-native-mmkv';
-import { Persister } from '@tanstack/react-query-persist-client';
+import { Persister, PersistedClient } from '@tanstack/react-query-persist-client';
 
-export const storage = createMMKV()
+const QUERY_CACHE_KEY = 'REACT_QUERY_OFFLINE_CACHE';
+
+export const storage = createMMKV();
 
 export const mmkvPersister: Persister = {
-  persistClient: async (client) => {
-    storage.set('REACT_QUERY_OFFLINE_CACHE', JSON.stringify(client));
+  persistClient: async (client: PersistedClient) => {
+    try {
+      storage.set(QUERY_CACHE_KEY, JSON.stringify(client));
+    } catch (error) {
+      console.error('[React Query] Failed to persist cache:', error);
+    }
   },
+
   restoreClient: async () => {
-    const cache = storage.getString('REACT_QUERY_OFFLINE_CACHE');
-    return cache ? JSON.parse(cache) : undefined;
+    try {
+      const cache = storage.getString(QUERY_CACHE_KEY);
+
+      if (!cache) {
+        return undefined;
+      }
+
+      return JSON.parse(cache) as PersistedClient;
+    } catch (error) {
+      console.error('[React Query] Failed to restore cache:', error);
+
+      // Remove corrupted cache
+      storage.remove(QUERY_CACHE_KEY);
+
+      return undefined;
+    }
   },
+
   removeClient: async () => {
-    storage.remove('REACT_QUERY_OFFLINE_CACHE');
+    storage.remove(QUERY_CACHE_KEY);
   },
 };

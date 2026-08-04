@@ -1,12 +1,12 @@
 import React from 'react';
-import { View, Text, StyleSheet, TouchableOpacity, Image, ScrollView, Dimensions } from 'react-native';
+import { View, Text, TouchableOpacity, Image, ScrollView } from 'react-native';
 import { useBootstrap } from '../providers/BoostrapProvider';
+import { styles } from '../theme/Promotions';
+import { Promotion } from '../types/promotions';
 
-// Screen width to calculate card sizes dynamically
-const { width } = Dimensions.get('window');
 
 // 1. Individual component for a Promotion Card
-const PromotionCard = ({ promotion }: { promotion: any }) => {
+const PromotionCard = ({ promotion }: { promotion: Promotion }) => {
   // Use mobileImage for React Native, fallback to desktopImage if missing
   const imageSource = promotion.mobileImage?.sizes?.medium?.url 
     || promotion.mobileImage?.url 
@@ -65,7 +65,7 @@ export const PromotionsCarousel = () => {
   const promotions = bootstrapData?.promotions || [];
 
   // Filter promotions if you only want to show specific placements (e.g., "home")
-  const visiblePromotions = promotions.filter((p: any) => p.placement === 'home');
+  const visiblePromotions = promotions.filter((p: Promotion) => p.placement === 'home');
 
   if (!visiblePromotions || visiblePromotions.length === 0) return null;
 
@@ -81,8 +81,8 @@ export const PromotionsCarousel = () => {
       >
         {/* Sort by priority before rendering (higher priority first) */}
         {visiblePromotions
-          .sort((a: any, b: any) => (b.priority || 0) - (a.priority || 0))
-          .map((promo: any) => (
+          .sort((a: Promotion, b: Promotion) => (b.priority || 0) - (a.priority || 0))
+          .map((promo: Promotion) => (
             <PromotionCard key={promo.id} promotion={promo} />
           ))}
       </ScrollView>
@@ -90,72 +90,3 @@ export const PromotionsCarousel = () => {
   );
 };
 
-const styles = StyleSheet.create({
-  container: {
-    marginVertical: 16,
-  },
-  sectionTitle: {
-    fontSize: 20,
-    fontWeight: 'bold',
-    marginBottom: 12,
-    paddingHorizontal: 16,
-    color: '#333',
-  },
-  scrollContent: {
-    paddingHorizontal: 16,
-    gap: 16, // Spacing between cards (requires React Native 0.71+)
-  },
-  card: {
-    width: width * 0.75, // Takes 75% of screen width so the next card peaks in
-    backgroundColor: 'white',
-    borderRadius: 12,
-    overflow: 'hidden',
-    // Drop shadow
-    elevation: 3,
-    shadowColor: '#000',
-    shadowOpacity: 0.1,
-    shadowRadius: 6,
-    shadowOffset: { width: 0, height: 2 },
-    // Fix gap fallback for iOS if not fully supported in your RN version
-    marginRight: 16, 
-  },
-  image: {
-    width: '100%',
-    height: 160,
-    backgroundColor: '#E5E5E5',
-  },
-  content: {
-    padding: 16,
-  },
-  eyebrow: {
-    fontSize: 12,
-    fontWeight: '600',
-    color: '#C8102E', // Brand primary color
-    marginBottom: 4,
-    letterSpacing: 0.5,
-  },
-  title: {
-    fontSize: 18,
-    fontWeight: 'bold',
-    color: '#1A1A1A',
-    marginBottom: 8,
-  },
-  description: {
-    fontSize: 14,
-    color: '#666',
-    marginBottom: 16,
-    lineHeight: 20,
-  },
-  ctaButton: {
-    backgroundColor: '#1A1A1A',
-    paddingVertical: 10,
-    paddingHorizontal: 16,
-    borderRadius: 8,
-    alignItems: 'center',
-  },
-  ctaText: {
-    color: 'white',
-    fontWeight: 'bold',
-    fontSize: 14,
-  }
-});

@@ -1,6 +1,6 @@
-// src/components/CMSErrorBoundary.tsx
 import React, { Component, ReactNode } from 'react';
-import { View, Text, StyleSheet, TouchableOpacity } from 'react-native';
+import { styles } from '../theme/ErrorBoundary';
+import { View, Text, TouchableOpacity } from 'react-native';
 import { UnsupportedContractError } from '../errors/UnsopportedContractError';
 import { ErrorAPI } from '../errors/ErrorAPI';
 
@@ -33,7 +33,7 @@ export class CMSErrorBoundary extends Component<Props, State> {
     const { hasError, error } = this.state;
 
     if (hasError && error) {
-      // 1. Identificación por instanceof o por .name (prevención de transpilación Babel/TS)
+      // 1. Identification via instanceof or .name (preventing Babel/TS transpilation)
       const isContractError =
         error instanceof UnsupportedContractError ||
         error.name === 'UnsupportedContractError';
@@ -42,7 +42,7 @@ export class CMSErrorBoundary extends Component<Props, State> {
         error instanceof ErrorAPI ||
         error.name === 'ErrorAPI';
 
-      // 2. Extraer metadatos según la clase de error recibida
+      // 2. Extract metadata based on the type of error received.
       let title = 'Something went wrong';
       let message = error.message || 'An unexpected error occurred.';
       let codeBadge: string | null = null;
@@ -86,56 +86,3 @@ export class CMSErrorBoundary extends Component<Props, State> {
   }
 }
 
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    justifyContent: 'center',
-    alignItems: 'center',
-    padding: 24,
-    backgroundColor: '#000000',
-  },
-  icon: {
-    fontSize: 40,
-    marginBottom: 8,
-  },
-  badge: {
-    backgroundColor: '#27272A',
-    borderColor: '#3F3F46',
-    borderWidth: 1,
-    paddingHorizontal: 10,
-    paddingVertical: 4,
-    borderRadius: 6,
-    marginBottom: 12,
-  },
-  badgeText: {
-    color: '#E4E4E7',
-    fontSize: 12,
-    fontWeight: '600',
-    fontFamily: 'Platform',
-  },
-  title: {
-    fontSize: 20,
-    fontWeight: 'bold',
-    color: '#FF4D4D',
-    marginBottom: 8,
-    textAlign: 'center',
-  },
-  message: {
-    fontSize: 14,
-    color: '#A1A1AA',
-    textAlign: 'center',
-    marginBottom: 24,
-    lineHeight: 20,
-  },
-  button: {
-    backgroundColor: '#333333',
-    paddingHorizontal: 24,
-    paddingVertical: 12,
-    borderRadius: 8,
-  },
-  buttonText: {
-    color: '#FFFFFF',
-    fontWeight: '600',
-    fontSize: 14,
-  },
-});

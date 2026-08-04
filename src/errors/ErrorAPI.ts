@@ -18,7 +18,7 @@ export class ErrorAPI extends Error {
     this.code = code;
     this.details = details;
 
-    // 🔑 Mantiene la cadena de prototipos en TypeScript / Babel
+    // Maintains the prototype chain in TypeScript / Babel.
     Object.setPrototypeOf(this, new.target.prototype);
 
   }

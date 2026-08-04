@@ -3,12 +3,27 @@ import { styles } from '../theme/Alerts';
 import { AlertNavigationPaths, AlertAction } from '../types/enums';
 import { View, Text, TouchableOpacity, Image } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
+import { RootNavigationProp } from '../types/navigation';
+
+export interface CMSAlert {
+  id: string;
+  title: string;
+  message: string;
+  dismissible: boolean;
+  image?: {
+    thumbnailURL?: string;
+  };
+  trigger?: {
+    delayMs?: number;
+  };
+  actions?: AlertAction[];
+}
 
 // 1. Individual component for each alert banner
-const AlertBanner = ({ alert }: { alert: any }) => {
+const AlertBanner = ({ alert }: { alert: CMSAlert }) => {
   const [visible, setVisible] = useState(false);
 
-  const navigation = useNavigation<any>();
+  const navigation = useNavigation<RootNavigationProp>();
 
   useEffect(() => {
     // Read the delay from the JSON trigger config (e.g., 3000ms)
@@ -64,7 +79,7 @@ const AlertBanner = ({ alert }: { alert: any }) => {
 };
 
 // 2. Global wrapper component that maps through the alerts array
-export const GlobalAlerts = ({ alerts }: { alerts: any[] }) => {
+export const GlobalAlerts = ({ alerts }: { alerts: CMSAlert[] }) => {
   if (!alerts || alerts.length === 0) return null;
 
   return (

@@ -29,7 +29,7 @@ export const validateContractEnvelope = <T>(
   return envelope.data;
 };
 
-// Request Interceptor: Inyecta los parámetros globales de contexto
+// Request Interceptor: Inject the needed params
 apiClient.interceptors.request.use((config) => {
   if (config.url?.includes('/api/content/v1/')) {
     config.params = {
